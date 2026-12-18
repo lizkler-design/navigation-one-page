@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Barra de navegação fixa (versão computador) */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.menu {
+    position: relative;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 30px;
+    transition: color 0.3s ease;
+}
+
+.menu a.active {
+    color: #FFD700;
+}
+
+.menu a.pill-under {
+    color: #1a1a1a;
+}
+
+/* Fundo amarelo deslizante atrás do texto */
+.pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    width: 0;
+    background-color: #FFD700;
+    border-radius: 30px;
+    z-index: 0;
+    transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+/* Botão burger (oculto no computador) */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 200;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Secções a 100vh centradas com Flexbox */
+section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    color: #ffffff;
+}
+
+#section1 { background-color: #3498db; }
+#section2 { background-color: #e74c3c; }
+#section3 { background-color: #2ecc71; }
+#section4 { background-color: #9b59b6; }
+
+/* Indicadores fixos à direita */
+.indicators {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+}
+
+.indicators div {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.indicators div.active {
+    background-color: #FFD700;
+    transform: scale(1.2);
+}
+
+/* Etapa 2: versão mobile (até 700px) */
+@media (max-width: 700px) {
+    nav {
+        justify-content: flex-end;
+        padding: 0 20px;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .menu {
+        position: fixed;
+        inset: 0;
+        background-color: #1a1a1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        clip-path: circle(0% at calc(100% - 38px) 30px);
+        transition: clip-path 0.5s ease-in-out;
+        z-index: 150;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .menu a {
+        font-size: 24px;
+        font-weight: bold;
+        padding: 12px 28px;
+    }
+
+    body.menu-open .menu {
+        clip-path: circle(150% at calc(100% - 38px) 30px);
+    }
+
+    body.menu-open .burger {
+        background-color: #FFD700;
+        border-radius: 50%;
+        padding: 10px 8px;
+    }
+
+    body.menu-open .burger span {
+        background-color: #1a1a1a;
+    }
+
+    body.menu-open .burger span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+    }
+
+    body.menu-open .burger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    body.menu-open .burger span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+    }
+}
